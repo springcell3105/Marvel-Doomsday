@@ -1,9 +1,7 @@
 package com.springcell.avengersdoomsday;
 
 import com.mojang.logging.LogUtils;
-import com.springcell.avengersdoomsday.entity.DoombotEntity;
 import com.springcell.avengersdoomsday.entity.ModEntities;
-import com.springcell.avengersdoomsday.entity.SteveRogersEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -25,18 +23,22 @@ public final class MarvelDoomsday {
 
     private void registerEntityAttributes(EntityAttributeCreationEvent event) {
         AttributeSupplier steveAttributes = LivingEntity.createLivingAttributes()
-                .add(Attributes.MAX_HEALTH, 40.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.30D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D)
-                .add(Attributes.ATTACK_DAMAGE, 7.0D)
+                .add(Attributes.MAX_HEALTH, 120.0D)
+                .add(Attributes.MOVEMENT_SPEED, 0.36D)
+                .add(Attributes.FOLLOW_RANGE, 48.0D)
+                .add(Attributes.ATTACK_DAMAGE, 16.0D)
+                .add(Attributes.ARMOR, 12.0D)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.8D)
                 .build();
         event.put(ModEntities.STEVE_ROGERS.get(), steveAttributes);
 
         AttributeSupplier doombotAttributes = LivingEntity.createLivingAttributes()
-                .add(Attributes.MAX_HEALTH, 30.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.27D)
-                .add(Attributes.FOLLOW_RANGE, 24.0D)
-                .add(Attributes.ATTACK_DAMAGE, 5.0D)
+                .add(Attributes.MAX_HEALTH, 80.0D)
+                .add(Attributes.MOVEMENT_SPEED, 0.30D)
+                .add(Attributes.FOLLOW_RANGE, 32.0D)
+                .add(Attributes.ATTACK_DAMAGE, 10.0D)
+                .add(Attributes.ARMOR, 8.0D)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5D)
                 .build();
         event.put(ModEntities.DOOMBOT.get(), doombotAttributes);
     }
