@@ -1,7 +1,9 @@
 package com.springcell.avengersdoomsday;
 
 import com.mojang.logging.LogUtils;
+import com.springcell.avengersdoomsday.entity.DoombotEntity;
 import com.springcell.avengersdoomsday.entity.ModEntities;
+import com.springcell.avengersdoomsday.entity.SteveRogersEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -22,12 +24,20 @@ public final class MarvelDoomsday {
     }
 
     private void registerEntityAttributes(EntityAttributeCreationEvent event) {
-        AttributeSupplier attributes = LivingEntity.createLivingAttributes()
+        AttributeSupplier steveAttributes = LivingEntity.createLivingAttributes()
                 .add(Attributes.MAX_HEALTH, 40.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.30D)
                 .add(Attributes.FOLLOW_RANGE, 32.0D)
                 .add(Attributes.ATTACK_DAMAGE, 7.0D)
                 .build();
-        event.put(ModEntities.STEVE_ROGERS.get(), attributes);
+        event.put(ModEntities.STEVE_ROGERS.get(), steveAttributes);
+
+        AttributeSupplier doombotAttributes = LivingEntity.createLivingAttributes()
+                .add(Attributes.MAX_HEALTH, 30.0D)
+                .add(Attributes.MOVEMENT_SPEED, 0.27D)
+                .add(Attributes.FOLLOW_RANGE, 24.0D)
+                .add(Attributes.ATTACK_DAMAGE, 5.0D)
+                .build();
+        event.put(ModEntities.DOOMBOT.get(), doombotAttributes);
     }
 }
