@@ -17,5 +17,9 @@ public final class ModEntities {
             ENTITY_TYPES.registerEntityType("doombot", DoombotEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.6F, 1.95F).clientTrackingRange(8));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<DoctorDoomEntity>> DOCTOR_DOOM =
+            ENTITY_TYPES.registerEntityType("doctor_doom", DoctorDoomEntity::new, MobCategory.CREATURE,
+                    builder -> builder.sized(0.6F, 1.95F).clientTrackingRange(8));
+
     private ModEntities() {}
 }
