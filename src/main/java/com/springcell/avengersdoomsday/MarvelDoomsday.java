@@ -2,8 +2,9 @@ package com.springcell.avengersdoomsday;
 
 import com.mojang.logging.LogUtils;
 import com.springcell.avengersdoomsday.entity.ModEntities;
-import com.springcell.avengersdoomsday.entity.SteveRogersEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -21,7 +22,11 @@ public final class MarvelDoomsday {
     }
 
     private void registerEntityAttributes(EntityAttributeCreationEvent event) {
-        AttributeSupplier attributes = SteveRogersEntity.createMobAttributes().build();
+        AttributeSupplier attributes = LivingEntity.createLivingAttributes()
+                .add(Attributes.MAX_HEALTH, 20.0D)
+                .add(Attributes.MOVEMENT_SPEED, 0.25D)
+                .add(Attributes.FOLLOW_RANGE, 32.0D)
+                .build();
         event.put(ModEntities.STEVE_ROGERS.get(), attributes);
     }
 }
