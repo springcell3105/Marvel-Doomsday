@@ -51,7 +51,7 @@ public final class DoombotEntity extends Monster {
             var target = DoombotEntity.this.getTarget();
             if (target == null || !target.isAlive()) return false;
             double distance = DoombotEntity.this.distanceToSqr(target);
-            return distance >= 9.0D && distance <= 196.0D
+            return distance >= 9.0D && distance <= 576.0D
                     && DoombotEntity.this.getSensing().hasLineOfSight(target);
         }
 
@@ -66,21 +66,21 @@ public final class DoombotEntity extends Monster {
             Vec3 direction = end.subtract(start);
             double length = direction.length();
             if (length < 0.001D) return;
-            Vec3 step = direction.normalize().scale(0.35D);
+            Vec3 step = direction.normalize().scale(0.25D);
 
             if (DoombotEntity.this.level() instanceof ServerLevel serverLevel) {
                 Vec3 point = start;
-                for (double travelled = 0.0D; travelled < length; travelled += 0.35D) {
+                for (double travelled = 0.0D; travelled < length; travelled += 0.25D) {
                     serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                            point.x, point.y, point.z, 2, 0.04D, 0.04D, 0.04D, 0.0D);
+                            point.x, point.y, point.z, 3, 0.035D, 0.035D, 0.035D, 0.0D);
                     point = point.add(step);
                 }
                 serverLevel.sendParticles(ParticleTypes.CRIT,
-                        end.x, end.y, end.z, 8, 0.2D, 0.2D, 0.2D, 0.05D);
+                        end.x, end.y, end.z, 12, 0.25D, 0.25D, 0.25D, 0.08D);
             }
 
-            target.hurt(DoombotEntity.this.damageSources().mobAttack(DoombotEntity.this), 6.0F);
-            energyBlastCooldown = 60;
+            target.hurt(DoombotEntity.this.damageSources().mobAttack(DoombotEntity.this), 12.0F);
+            energyBlastCooldown = 40;
         }
 
         @Override
