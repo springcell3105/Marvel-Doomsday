@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "avengers_doomsday:entity/captain_america_shield"
-  }
-}
