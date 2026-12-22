@@ -7,10 +7,20 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 @EventBusSubscriber(modid = MarvelDoomsday.MOD_ID, value = Dist.CLIENT)
 public final class PowerHud {
+    private static int cooldownTicks = 0;
     private PowerHud() {}
+
+    public static void startCooldown() { cooldownTicks = 700; }
+    public static boolean isCooldownReady() { return cooldownTicks <= 0; }
+
+    @SubscribeEvent
+    public static void tick(ClientTickEvent.Post event) {
+        if (cooldownTicks > 0) cooldownTicks--;
+    }
 
     @SubscribeEvent
     public static void render(RenderGuiEvent.Post event) {
@@ -32,7 +42,9 @@ public final class PowerHud {
             g.drawString(mc.font, "ANT-MAN", x + 10, y + 22, 0xFFFFFFFF, false);
             g.drawString(mc.font, "R - Shrink (60s)", x + 10, y + 36, 0xFFE6E6E6, false);
             g.drawString(mc.font, "F - Giant (30s)", x + 10, y + 49, 0xFFE6E6E6, false);
-            g.drawString(mc.font, "G - Normal | Cooldown: 35s", x + 10, y + 62, 0xFFFFD36A, false);
+            int seconds = (cooldownTicks + 19) / 20;
+            String cooldown = seconds > 0 ? "Cooldown: " + seconds + "s" : "Cooldown: Ready";
+            g.drawString(mc.font, "G - Normal | " + cooldown, x + 10, y + 62, 0xFFFFD36A, false);
         } else {
             g.drawString(mc.font, "POWER SET: " + selected, x + 10, y + 24, 0xFFFFFFFF, false);
         }
