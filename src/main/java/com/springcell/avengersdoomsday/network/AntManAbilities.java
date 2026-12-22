@@ -49,15 +49,19 @@ public final class AntManAbilities {
         } else {
             state.form = "giant";
             state.duration = 600;
+            player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40.0D);
+            player.setHealth(Math.min(40.0F, player.getHealth() + 20.0F));
             player.getAttribute(Attributes.SCALE).setBaseValue(3.0D);
-            player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.06D);
-            player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(8.0D);
+            player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.16D);
+            player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(12.0D);
         }
     }
 
     private static void setNormal(ServerPlayer player, State state, boolean resetCooldown) {
         state.form = "normal";
         state.duration = 0;
+        player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0D);
+        if (player.getHealth() > 20.0F) player.setHealth(20.0F);
         player.getAttribute(Attributes.SCALE).setBaseValue(1.0D);
         player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.1D);
         player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1.0D);
