@@ -4,6 +4,8 @@ import com.springcell.avengersdoomsday.MarvelDoomsday;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
+import net.minecraft.world.scores.PlayerTeam;
+import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -39,7 +41,7 @@ public final class AntManAbilities {
         if (action == 3) {
             setNormal(player, state, false);
             state.power = "none";
-            player.setTabListDisplayName(null);
+            clearPowerTab(player);
             return;
         }
         if (state.cooldown > 0 || (action != 1 && action != 2)) return;
@@ -75,10 +77,25 @@ public final class AntManAbilities {
 
     private static void updateTabName(ServerPlayer player, State state) {
         if ("ant_man".equals(state.power)) {
-            player.setTabListDisplayName(Component.literal(player.getGameProfile().getName())
-                    .append(Component.literal(" [Ant-Man]").withStyle(ChatFormatting.GREEN)));
+            Scoreboard scoreboard = player.level().getScoreboard();
+            PlayerTeam team = scoreboard.getPlayerTeam("antman_power");
+            if (team == null) {
+                team = scoreboard.addPlayerTeam("antman_power");
+                team.setPlayerPrefix(Component.literal("[Ant-Man] ").withStyle(ChatFormatting.GREEN));
+            }
+            if (scoreboard.getPlayersTeam(player.getScoreboardName()) != team) {
+                scoreboard.addPlayerToTeam(player.getScoreboardName(), team);
+            }
         } else {
-            player.setTabListDisplayName(null);
+            clearPowerTab(player);
+        }
+    }
+
+    private static void clearPowerTab(ServerPlayer player) {
+        Scoreboard scoreboard = player.level().getScoreboard();
+        PlayerTeam team = scoreboard.getPlayerTeam("antman_power");
+        if (team != null && scoreboard.getPlayersTeam(player.getScoreboardName()) == team) {
+            scoreboard.removePlayerFromTeam(player.getScoreboardName(), team);
         }
     }
 
