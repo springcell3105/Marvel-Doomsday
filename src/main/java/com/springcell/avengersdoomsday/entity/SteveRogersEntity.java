@@ -3,6 +3,8 @@ package com.springcell.avengersdoomsday.entity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -46,14 +48,14 @@ public final class SteveRogersEntity extends PathfinderMob {
             return InteractionResult.PASS;
         }
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             return InteractionResult.SUCCESS;
         }
 
         int stage = CHAPTER_ONE_STAGE.getOrDefault(player.getUUID(), 0);
 
         if (stage == 0) {
-            player.sendSystemMessage(Component.literal("Steve Rogers: Geldin demek. New York'ta işler düşündüğümüzden kötü."));
+            ((ServerPlayer) player).sendSystemMessage(Component.literal("Steve Rogers: Geldin demek. New York'ta işler düşündüğümüzden kötü."));
             player.sendSystemMessage(Component.literal("Steve Rogers: Avengers ekibi şehirdeki enerji patlamalarını araştırıyor."));
             CHAPTER_ONE_STAGE.put(player.getUUID(), 1);
         } else if (stage == 1) {
@@ -92,10 +94,10 @@ public final class SteveRogersEntity extends PathfinderMob {
             BlockPos spawnPos = BlockPos.containing(player.getX() + offset[0], player.getY(),
                     player.getZ() + offset[1]);
             BlockPos surface = serverLevel.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawnPos);
-            DoombotEntity doombot = ModEntities.DOOMBOT.get().create(serverLevel);
+            DoombotEntity doombot = ModEntities.DOOMBOT.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
             if (doombot != null) {
-                doombot.moveTo(surface.getX() + 0.5D, surface.getY(), surface.getZ() + 0.5D,
-                        serverLevel.random.nextFloat() * 360.0F, 0.0F);
+                doombot.setPos(surface.getX() + 0.5D, surface.getY(), surface.getZ() + 0.5D);
+                doombot.setYRot(serverLevel.random.nextFloat() * 360.0F);
                 serverLevel.addFreshEntity(doombot);
             }
         }
