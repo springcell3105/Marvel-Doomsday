@@ -1,0 +1,78 @@
+package com.springcell.avengersdoomsday.network;
+
+import com.springcell.avengersdoomsday.MarvelDoomsday;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+@EventBusSubscriber(modid = MarvelDoomsday.MOD_ID)
+public final class AntManAbilities {
+    private static final Map<UUID, State> STATES = new ConcurrentHashMap<>();
+    private AntManAbilities() {}
+
+    private static final class State {
+        String power = "none";
+        String form = "normal";
+        int duration = 0;
+        int cooldown = 0;
+    }
+
+    public static void handle(AbilityPayload payload, IPayloadContext context) {
+        if (!(context.player() instanceof ServerPlayer player)) return;
+        State state = STATES.computeIfAbsent(player.getUUID(), id -> new State());
+        int action = payload.action();
+        if (action == 0) {
+            state.power = "ant_man";
+            return;
+        }
+        if (!"ant_man".equals(state.power)) return;
+        if (action == 3) {
+            setNormal(player, state, false);
+            return;
+        }
+        if (state.cooldown > 0 || (action != 1 && action != 2)) return;
+
+        state.cooldown = 700;
+        if (action == 1) {
+            state.form = "small";
+            state.duration = 1200;
+            player.getAttribute(Attributes.SCALE).setBaseValue(0.25D);
+            player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.18D);
+            player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(0.5D);
+        } else {
+            state.form = "giant";
+            state.duration = 600;
+            player.getAttribute(Attributes.SCALE).setBaseValue(3.0D);
+            player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.06D);
+            player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(8.0D);
+        }
+    }
+
+    private static void setNormal(ServerPlayer player, State state, boolean resetCooldown) {
+        state.form = "normal";
+        state.duration = 0;
+        player.getAttribute(Attributes.SCALE).setBaseValue(1.0D);
+        player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.1D);
+        player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1.0D);
+        if (resetCooldown) state.cooldown = 0;
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        State state = STATES.get(player.getUUID());
+        if (state == null || !"ant_man".equals(state.power)) return;
+        if (state.cooldown > 0) state.cooldown--;
+        if (state.duration > 0) {
+            state.duration--;
+            if (state.duration == 0) setNormal(player, state, false);
+        }
+    }
+}
