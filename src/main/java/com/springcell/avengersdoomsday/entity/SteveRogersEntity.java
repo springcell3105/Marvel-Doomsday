@@ -25,7 +25,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class SteveRogersEntity extends PathfinderMob {
-    // Per-player Chapter 1 conversation state. It is intentionally simple for the first playable test.
     private static final Map<UUID, Integer> CHAPTER_ONE_STAGE = new ConcurrentHashMap<>();
 
     public SteveRogersEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
@@ -47,23 +46,23 @@ public final class SteveRogersEntity extends PathfinderMob {
         if (hand != InteractionHand.MAIN_HAND) {
             return InteractionResult.PASS;
         }
-
         if (this.level().isClientSide()) {
             return InteractionResult.SUCCESS;
         }
 
+        ServerPlayer serverPlayer = (ServerPlayer) player;
         int stage = CHAPTER_ONE_STAGE.getOrDefault(player.getUUID(), 0);
 
         if (stage == 0) {
-            ((ServerPlayer) player).sendSystemMessage(Component.literal("Steve Rogers: Geldin demek. New York'ta işler düşündüğümüzden kötü."));
-            player.sendSystemMessage(Component.literal("Steve Rogers: Avengers ekibi şehirdeki enerji patlamalarını araştırıyor."));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Geldin demek. New York'ta işler düşündüğümüzden kötü."));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Avengers ekibi şehirdeki enerji patlamalarını araştırıyor."));
             CHAPTER_ONE_STAGE.put(player.getUUID(), 1);
         } else if (stage == 1) {
-            player.sendSystemMessage(Component.literal("Steve Rogers: Times Square'den acil durum çağrısı aldık. Doombotlar sivillere saldırıyor."));
-            player.sendSystemMessage(Component.literal("Steve Rogers: Hazır ol. Birlikte gidiyoruz."));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Times Square'den acil durum çağrısı aldık. Doombotlar sivillere saldırıyor."));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Hazır ol. Birlikte gidiyoruz."));
             CHAPTER_ONE_STAGE.put(player.getUUID(), 2);
         } else if (stage == 2) {
-            player.sendSystemMessage(Component.literal("Steve Rogers: Temas kuruldu! Doombotlar geliyor, savunmaya geç!"));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Temas kuruldu! Doombotlar geliyor, savunmaya geç!"));
             if (this.level() instanceof ServerLevel serverLevel) {
                 spawnChapterOneDoombots(serverLevel, player);
             }
@@ -72,24 +71,20 @@ public final class SteveRogersEntity extends PathfinderMob {
             long remaining = this.level().getEntitiesOfClass(DoombotEntity.class,
                     player.getBoundingBox().inflate(64.0D)).stream().filter(Monster::isAlive).count();
             if (remaining > 0) {
-                player.sendSystemMessage(Component.literal("Steve Rogers: Önce kalan Doombotları temizleyelim!"));
+                serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Önce kalan Doombotları temizleyelim!"));
             } else {
-                player.sendSystemMessage(Component.literal("Steve Rogers: Güzel iş! Siviller güvende. Bu saldırının arkasında Doom var."));
-                player.sendSystemMessage(Component.literal("Steve Rogers: Bölüm 1'in ilk görevi tamamlandı. Şimdi saldırının kaynağını bulmalıyız."));
+                serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Güzel iş! Siviller güvende. Bu saldırının arkasında Doom var."));
+                serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Bölüm 1'in ilk görevi tamamlandı. Şimdi saldırının kaynağını bulmalıyız."));
                 CHAPTER_ONE_STAGE.put(player.getUUID(), 4);
             }
         } else {
-            player.sendSystemMessage(Component.literal("Steve Rogers: İyi iş çıkardın. Sıradaki ipuçlarını Avengers üssünde araştıracağız."));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: İyi iş çıkardın. Sıradaki ipuçlarını Avengers üssünde araştıracağız."));
         }
-
         return InteractionResult.SUCCESS;
     }
 
     private void spawnChapterOneDoombots(ServerLevel serverLevel, Player player) {
-        double[][] offsets = {
-                {8.0D, 0.0D}, {-8.0D, 2.0D}, {2.0D, -9.0D}
-        };
-
+        double[][] offsets = {{8.0D, 0.0D}, {-8.0D, 2.0D}, {2.0D, -9.0D}};
         for (double[] offset : offsets) {
             BlockPos spawnPos = BlockPos.containing(player.getX() + offset[0], player.getY(),
                     player.getZ() + offset[1]);
