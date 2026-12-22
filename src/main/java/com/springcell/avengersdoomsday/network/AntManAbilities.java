@@ -2,6 +2,8 @@ package com.springcell.avengersdoomsday.network;
 
 import com.springcell.avengersdoomsday.MarvelDoomsday;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -30,11 +32,14 @@ public final class AntManAbilities {
         int action = payload.action();
         if (action == 0) {
             state.power = "ant_man";
+            updateTabName(player, state);
             return;
         }
         if (!"ant_man".equals(state.power)) return;
         if (action == 3) {
             setNormal(player, state, false);
+            state.power = "none";
+            player.setTabListDisplayName(null);
             return;
         }
         if (state.cooldown > 0 || (action != 1 && action != 2)) return;
@@ -68,11 +73,21 @@ public final class AntManAbilities {
         if (resetCooldown) state.cooldown = 0;
     }
 
+    private static void updateTabName(ServerPlayer player, State state) {
+        if ("ant_man".equals(state.power)) {
+            player.setTabListDisplayName(Component.literal(player.getGameProfile().getName())
+                    .append(Component.literal(" [Ant-Man]").withStyle(ChatFormatting.GREEN)));
+        } else {
+            player.setTabListDisplayName(null);
+        }
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         State state = STATES.get(player.getUUID());
         if (state == null || !"ant_man".equals(state.power)) return;
+        updateTabName(player, state);
         if (state.cooldown > 0) state.cooldown--;
         if (state.duration > 0) {
             state.duration--;
