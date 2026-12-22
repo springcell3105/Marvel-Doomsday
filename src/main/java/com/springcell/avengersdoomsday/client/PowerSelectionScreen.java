@@ -5,7 +5,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import com.springcell.avengersdoomsday.network.AbilityPayload;
-importnet.neoforged.neoforge.network handling.ClientPacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public final class PowerSelectionScreen extends Screen {
     public PowerSelectionScreen() {
