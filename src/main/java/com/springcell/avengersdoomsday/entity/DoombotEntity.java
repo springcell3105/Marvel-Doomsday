@@ -11,6 +11,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 
@@ -29,9 +30,10 @@ public final class DoombotEntity extends Monster {
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15D, false));
         this.goalSelector.addGoal(2, new GreenEnergyBlastGoal());
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.75D));
-        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, SteveRogersEntity.class, 12.0F));
+        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, SteveRogersEntity.class, true));
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, SteveRogersEntity.class, true));
     }
 
     @Override
