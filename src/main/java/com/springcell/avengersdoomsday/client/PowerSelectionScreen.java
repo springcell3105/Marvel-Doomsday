@@ -4,6 +4,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import com.springcell.avengersdoomsday.network.AbilityPayload;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class PowerSelectionScreen extends Screen {
     public PowerSelectionScreen() {
@@ -21,6 +23,7 @@ public final class PowerSelectionScreen extends Screen {
                         : "ANT-MAN - SELECT POWER"),
                 button -> {
                     PowerSelection.setSelectedPower("ant_man");
+                    PacketDistributor.sendToServer(new AbilityPayload(0));
                     this.rebuildWidgets();
                 }
         ).bounds(centerX - 100, centerY - 10, 200, 28).build());
