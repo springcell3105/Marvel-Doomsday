@@ -15,6 +15,7 @@ public final class PowerHud {
     private PowerHud() {}
 
     public static void startCooldown() { cooldownTicks = 700; }
+    public static void clearCooldown() { cooldownTicks = 0; }
     public static boolean isCooldownReady() { return cooldownTicks <= 0; }
 
     @SubscribeEvent
