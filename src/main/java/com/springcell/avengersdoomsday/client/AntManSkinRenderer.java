@@ -11,10 +11,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 
-/**
- * Applies the Ant-Man skin only to this client’s own player while Ant-Man is selected.
- * Other players keep their normal skins. When the power is cleared, vanilla skin rendering resumes.
- */
 @EventBusSubscriber(modid = MarvelDoomsday.MOD_ID, value = Dist.CLIENT)
 public final class AntManSkinRenderer {
     private static final Identifier ANT_MAN_TEXTURE =
@@ -23,15 +19,10 @@ public final class AntManSkinRenderer {
     private AntManSkinRenderer() {}
 
     @SubscribeEvent
-    public static void onRenderPlayer(RenderPlayerEvent.Pre<?> event) {
+    public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || !"ant_man".equals(PowerSelection.getSelectedPower())) {
-            return;
-        }
-
-        var localName = minecraft.player.getDisplayName();
-        var renderedName = event.getRenderState().displayName;
-        if (renderedName == null || !renderedName.equals(localName)) {
+        if (minecraft.player == null || event.getEntity() != minecraft.player
+                || !"ant_man".equals(PowerSelection.getSelectedPower())) {
             return;
         }
 
