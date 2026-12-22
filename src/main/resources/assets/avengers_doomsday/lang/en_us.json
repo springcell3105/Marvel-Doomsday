@@ -1,4 +1,7 @@
 {
   "key.avengers_doomsday.open_power_menu": "Open Power Selection Menu",
-  "key.categories.avengers_doomsday.main": "Marvel: Doomsday"
+  "key.categories.avengers_doomsday.main": "Marvel: Doomsday",
+  "key.avengers_doomsday.antman_shrink": "Ant-Man: Shrink",
+  "key.avengers_doomsday.antman_giant": "Ant-Man: Giant",
+  "key.avengers_doomsday.antman_normal": "Ant-Man: Normal Size"
 }
