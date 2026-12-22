@@ -1,5 +1,10 @@
 package com.springcell.avengersdoomsday.entity;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -9,9 +14,18 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class SteveRogersEntity extends PathfinderMob {
+    // Per-player Chapter 1 conversation state. It is intentionally simple for the first playable test.
+    private static final Map<UUID, Integer> CHAPTER_ONE_STAGE = new ConcurrentHashMap<>();
+
     public SteveRogersEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
     }
@@ -21,8 +35,69 @@ public final class SteveRogersEntity extends PathfinderMob {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.25D, false));
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8D));
-        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, net.minecraft.world.entity.player.Player.class, 8.0F));
+        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Monster.class, true));
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (hand != InteractionHand.MAIN_HAND) {
+            return InteractionResult.PASS;
+        }
+
+        if (this.level().isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
+        int stage = CHAPTER_ONE_STAGE.getOrDefault(player.getUUID(), 0);
+
+        if (stage == 0) {
+            player.sendSystemMessage(Component.literal("Steve Rogers: Geldin demek. New York'ta işler düşündüğümüzden kötü."));
+            player.sendSystemMessage(Component.literal("Steve Rogers: Avengers ekibi şehirdeki enerji patlamalarını araştırıyor."));
+            CHAPTER_ONE_STAGE.put(player.getUUID(), 1);
+        } else if (stage == 1) {
+            player.sendSystemMessage(Component.literal("Steve Rogers: Times Square'den acil durum çağrısı aldık. Doombotlar sivillere saldırıyor."));
+            player.sendSystemMessage(Component.literal("Steve Rogers: Hazır ol. Birlikte gidiyoruz."));
+            CHAPTER_ONE_STAGE.put(player.getUUID(), 2);
+        } else if (stage == 2) {
+            player.sendSystemMessage(Component.literal("Steve Rogers: Temas kuruldu! Doombotlar geliyor, savunmaya geç!"));
+            if (this.level() instanceof ServerLevel serverLevel) {
+                spawnChapterOneDoombots(serverLevel, player);
+            }
+            CHAPTER_ONE_STAGE.put(player.getUUID(), 3);
+        } else if (stage == 3) {
+            long remaining = this.level().getEntitiesOfClass(DoombotEntity.class,
+                    player.getBoundingBox().inflate(64.0D)).stream().filter(Monster::isAlive).count();
+            if (remaining > 0) {
+                player.sendSystemMessage(Component.literal("Steve Rogers: Önce kalan Doombotları temizleyelim!"));
+            } else {
+                player.sendSystemMessage(Component.literal("Steve Rogers: Güzel iş! Siviller güvende. Bu saldırının arkasında Doom var."));
+                player.sendSystemMessage(Component.literal("Steve Rogers: Bölüm 1'in ilk görevi tamamlandı. Şimdi saldırının kaynağını bulmalıyız."));
+                CHAPTER_ONE_STAGE.put(player.getUUID(), 4);
+            }
+        } else {
+            player.sendSystemMessage(Component.literal("Steve Rogers: İyi iş çıkardın. Sıradaki ipuçlarını Avengers üssünde araştıracağız."));
+        }
+
+        return InteractionResult.SUCCESS;
+    }
+
+    private void spawnChapterOneDoombots(ServerLevel serverLevel, Player player) {
+        double[][] offsets = {
+                {8.0D, 0.0D}, {-8.0D, 2.0D}, {2.0D, -9.0D}
+        };
+
+        for (double[] offset : offsets) {
+            BlockPos spawnPos = BlockPos.containing(player.getX() + offset[0], player.getY(),
+                    player.getZ() + offset[1]);
+            BlockPos surface = serverLevel.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawnPos);
+            DoombotEntity doombot = ModEntities.DOOMBOT.get().create(serverLevel);
+            if (doombot != null) {
+                doombot.moveTo(surface.getX() + 0.5D, surface.getY(), surface.getZ() + 0.5D,
+                        serverLevel.random.nextFloat() * 360.0F, 0.0F);
+                serverLevel.addFreshEntity(doombot);
+            }
+        }
     }
 }
