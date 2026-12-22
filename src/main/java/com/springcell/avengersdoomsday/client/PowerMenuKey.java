@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.Lazy;
-import net.neoforged.neoforge.network.PacketDistributor;
+importnet.neoforged.neoforge.network handling.ClientPacketDistributor;
 
 @EventBusSubscriber(modid = MarvelDoomsday.MOD_ID, value = Dist.CLIENT)
 public final class PowerMenuKey {
@@ -48,8 +48,8 @@ public final class PowerMenuKey {
         }
         if (minecraft.player == null || minecraft.screen != null
                 || !"ant_man".equals(PowerSelection.getSelectedPower())) return;
-        while (SHRINK.get().consumeClick()) PacketDistributor.sendToServer(new AbilityPayload(1));
-        while (GIANT.get().consumeClick()) PacketDistributor.sendToServer(new AbilityPayload(2));
-        while (NORMAL.get().consumeClick()) PacketDistributor.sendToServer(new AbilityPayload(3));
+        while (SHRINK.get().consumeClick()) ClientPacketDistributor.sendToServer(new AbilityPayload(1));
+        while (GIANT.get().consumeClick()) ClientPacketDistributor.sendToServer(new AbilityPayload(2));
+        while (NORMAL.get().consumeClick()) ClientPacketDistributor.sendToServer(new AbilityPayload(3));
     }
 }
