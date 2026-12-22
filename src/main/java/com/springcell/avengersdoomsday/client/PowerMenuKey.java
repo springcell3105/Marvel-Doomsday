@@ -48,8 +48,18 @@ public final class PowerMenuKey {
         }
         if (minecraft.player == null || minecraft.screen != null
                 || !"ant_man".equals(PowerSelection.getSelectedPower())) return;
-        while (SHRINK.get().consumeClick()) ClientPacketDistributor.sendToServer(new AbilityPayload(1));
-        while (GIANT.get().consumeClick()) ClientPacketDistributor.sendToServer(new AbilityPayload(2));
+        while (SHRINK.get().consumeClick()) {
+            if (PowerHud.isCooldownReady()) {
+                ClientPacketDistributor.sendToServer(new AbilityPayload(1));
+                PowerHud.startCooldown();
+            }
+        }
+        while (GIANT.get().consumeClick()) {
+            if (PowerHud.isCooldownReady()) {
+                ClientPacketDistributor.sendToServer(new AbilityPayload(2));
+                PowerHud.startCooldown();
+            }
+        }
         while (NORMAL.get().consumeClick()) ClientPacketDistributor.sendToServer(new AbilityPayload(3));
     }
 }
