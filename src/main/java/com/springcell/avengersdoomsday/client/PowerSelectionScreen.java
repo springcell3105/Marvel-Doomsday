@@ -21,10 +21,6 @@ public final class PowerSelectionScreen extends Screen {
                         : "ANT-MAN  •  SELECT POWER"),
                 button -> {
                     PowerSelection.setSelectedPower("ant_man");
-                    this.minecraft.player.displayClientMessage(
-                            Component.literal("Ant-Man powers selected! Shrink, grow and return to normal."),
-                            true
-                    );
                     this.minecraft.setScreen(new PowerSelectionScreen());
                 }
         ).bounds(centerX - 110, centerY - 12, 220, 30).build());
