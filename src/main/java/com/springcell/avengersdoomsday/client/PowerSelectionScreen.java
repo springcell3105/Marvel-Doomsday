@@ -17,39 +17,32 @@ public final class PowerSelectionScreen extends Screen {
 
         this.addRenderableWidget(Button.builder(
                 Component.literal(PowerSelection.getSelectedPower().equals("ant_man")
-                        ? "ANT-MAN  •  SELECTED"
-                        : "ANT-MAN  •  SELECT POWER"),
+                        ? "ANT-MAN - SELECTED"
+                        : "ANT-MAN - SELECT POWER"),
                 button -> {
                     PowerSelection.setSelectedPower("ant_man");
-                    this.minecraft.setScreen(new PowerSelectionScreen());
+                    this.rebuildWidgets();
                 }
-        ).bounds(centerX - 110, centerY - 12, 220, 30).build());
+        ).bounds(centerX - 100, centerY - 10, 200, 28).build());
 
         this.addRenderableWidget(Button.builder(
                 Component.literal("CLOSE"),
                 button -> this.onClose()
-        ).bounds(centerX - 55, centerY + 30, 110, 20).build());
+        ).bounds(centerX - 50, centerY + 28, 100, 20).build());
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(graphics, mouseX, mouseY, partialTick);
-
+        graphics.fill(0, 0, this.width, this.height, 0xC9000000);
         int centerX = this.width / 2;
         int centerY = this.height / 2;
-
-        graphics.fill(centerX - 155, centerY - 105, centerX + 155, centerY + 75, 0xE5101915);
-        graphics.fill(centerX - 155, centerY - 105, centerX + 155, centerY - 102, 0xFF39B86B);
-        graphics.fill(centerX - 155, centerY + 72, centerX + 155, centerY + 75, 0xFF39B86B);
-
-        graphics.drawCenteredString(this.font, "DOOMSDAY", centerX, centerY - 88, 0xFF64E68B);
-        graphics.drawCenteredString(this.font, "POWER SELECTION", centerX, centerY - 70, 0xFFFFFFFF);
-        graphics.drawCenteredString(this.font, "Choose a hero power set", centerX, centerY - 43, 0xFFB9C8BE);
-
+        graphics.fill(centerX - 140, centerY - 75, centerX + 140, centerY + 65, 0xFF101915);
+        graphics.fill(centerX - 140, centerY - 75, centerX + 140, centerY - 72, 0xFF39B86B);
+        graphics.drawCenteredString(this.font, "DOOMSDAY", centerX, centerY - 55, 0xFF64E68B);
+        graphics.drawCenteredString(this.font, "POWER SELECTION", centerX, centerY - 37, 0xFFFFFFFF);
         graphics.drawCenteredString(this.font,
                 "Selected: " + (PowerSelection.getSelectedPower().equals("ant_man") ? "Ant-Man" : "None"),
-                centerX, centerY + 58, 0xFFFFD36A);
-
+                centerX, centerY + 48, 0xFFFFD36A);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
