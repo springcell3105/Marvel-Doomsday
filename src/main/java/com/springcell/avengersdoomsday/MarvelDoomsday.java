@@ -43,7 +43,14 @@ public final class MarvelDoomsday {
         event.put(ModEntities.DOOMBOT.get(), doombotAttributes);
 
         // Temporary neutral defaults only; balance and abilities will be decided later.
-        AttributeSupplier doctorDoomAttributes = LivingEntity.createLivingAttributes().build();
+        AttributeSupplier doctorDoomAttributes = LivingEntity.createLivingAttributes()
+                .add(Attributes.MAX_HEALTH, 100.0D)
+                .add(Attributes.MOVEMENT_SPEED, 0.25D)
+                .add(Attributes.FOLLOW_RANGE, 32.0D)
+                .add(Attributes.ATTACK_DAMAGE, 1.0D)
+                .add(Attributes.ARMOR, 0.0D)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.0D)
+                .build();
         event.put(ModEntities.DOCTOR_DOOM.get(), doctorDoomAttributes);
     }
 }
