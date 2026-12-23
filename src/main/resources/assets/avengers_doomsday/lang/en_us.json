@@ -3,5 +3,6 @@
   "key.categories.avengers_doomsday.main": "Marvel: Doomsday",
   "key.avengers_doomsday.antman_shrink": "Ant-Man: Shrink",
   "key.avengers_doomsday.antman_giant": "Ant-Man: Giant",
-  "key.avengers_doomsday.antman_normal": "Ant-Man: Normal Size"
+  "key.avengers_doomsday.antman_normal": "Ant-Man: Normal Size",
+  "entity.avengers_doomsday.doombot": "Doombot"
 }
