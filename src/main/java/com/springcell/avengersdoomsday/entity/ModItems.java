@@ -48,6 +48,7 @@ public final class ModItems {
             "spiderman_boots", p -> new Item(p.humanoidArmor(SPIDER_BOOTS_MATERIAL, ArmorType.BOOTS)));
 
     public static final DeferredItem<Item> MJOLNIR = ITEMS.registerItem("mjolnir", Item::new);
+    public static final DeferredItem<Item> STORMBREAKER = ITEMS.registerItem("stormbreaker", Item::new);
 
     private ModItems() {}
     public static void register(IEventBus bus) { ITEMS.register(bus); }
