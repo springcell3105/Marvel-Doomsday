@@ -81,7 +81,7 @@ public final class AntManAbilities {
             player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(12.0D);
             player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).setBaseValue(6.0D);
             player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE).setBaseValue(8.0D);
-            player.addEffect(new MobEffectInstance(MobEffects.JUMP, 600, 1, false, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 600, 1, false, false, true));
         }
     }
 
@@ -95,7 +95,7 @@ public final class AntManAbilities {
         player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1.0D);
         player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).setBaseValue(3.0D);
         player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE).setBaseValue(4.5D);
-        player.removeEffect(MobEffects.JUMP);
+        player.removeEffect(MobEffects.JUMP_BOOST);
         if (resetCooldown) state.cooldown = 0;
     }
 
