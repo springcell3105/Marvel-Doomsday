@@ -27,6 +27,10 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class SteveRogersEntity extends PathfinderMob {
     private static final Map<UUID, Integer> CHAPTER_ONE_STAGE = new ConcurrentHashMap<>();
 
+    public static void resetMissionFor(UUID playerId) {
+        CHAPTER_ONE_STAGE.put(playerId, 0);
+    }
+
     public SteveRogersEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
     }
