@@ -28,34 +28,33 @@ public final class MarvelDoomsday {
 
     private void registerEntityAttributes(EntityAttributeCreationEvent event) {
         AttributeSupplier steveAttributes = LivingEntity.createLivingAttributes()
-                .add(Attributes.MAX_HEALTH, 120.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.36D)
-                .add(Attributes.FOLLOW_RANGE, 48.0D)
-                .add(Attributes.ATTACK_DAMAGE, 16.0D)
-                .add(Attributes.ARMOR, 12.0D)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.8D)
-                .build();
+                .add(Attributes.MAX_HEALTH, 120.0D).add(Attributes.MOVEMENT_SPEED, 0.36D)
+                .add(Attributes.FOLLOW_RANGE, 48.0D).add(Attributes.ATTACK_DAMAGE, 16.0D)
+                .add(Attributes.ARMOR, 12.0D).add(Attributes.KNOCKBACK_RESISTANCE, 0.8D).build();
         event.put(ModEntities.STEVE_ROGERS.get(), steveAttributes);
 
         AttributeSupplier doombotAttributes = LivingEntity.createLivingAttributes()
-                .add(Attributes.MAX_HEALTH, 80.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.30D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D)
-                .add(Attributes.ATTACK_DAMAGE, 10.0D)
-                .add(Attributes.ARMOR, 8.0D)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5D)
-                .build();
+                .add(Attributes.MAX_HEALTH, 80.0D).add(Attributes.MOVEMENT_SPEED, 0.30D)
+                .add(Attributes.FOLLOW_RANGE, 32.0D).add(Attributes.ATTACK_DAMAGE, 10.0D)
+                .add(Attributes.ARMOR, 8.0D).add(Attributes.KNOCKBACK_RESISTANCE, 0.5D).build();
         event.put(ModEntities.DOOMBOT.get(), doombotAttributes);
 
-        // Temporary neutral defaults only; balance and abilities will be decided later.
         AttributeSupplier doctorDoomAttributes = LivingEntity.createLivingAttributes()
-                .add(Attributes.MAX_HEALTH, 100.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.25D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D)
-                .add(Attributes.ATTACK_DAMAGE, 1.0D)
-                .add(Attributes.ARMOR, 0.0D)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.0D)
-                .build();
+                .add(Attributes.MAX_HEALTH, 100.0D).add(Attributes.MOVEMENT_SPEED, 0.25D)
+                .add(Attributes.FOLLOW_RANGE, 32.0D).add(Attributes.ATTACK_DAMAGE, 1.0D)
+                .add(Attributes.ARMOR, 0.0D).add(Attributes.KNOCKBACK_RESISTANCE, 0.0D).build();
         event.put(ModEntities.DOCTOR_DOOM.get(), doctorDoomAttributes);
+
+        AttributeSupplier samAttributes = LivingEntity.createLivingAttributes()
+                .add(Attributes.MAX_HEALTH, 90.0D).add(Attributes.MOVEMENT_SPEED, 0.34D)
+                .add(Attributes.FOLLOW_RANGE, 48.0D).add(Attributes.ATTACK_DAMAGE, 12.0D)
+                .add(Attributes.ARMOR, 10.0D).add(Attributes.KNOCKBACK_RESISTANCE, 0.65D).build();
+        event.put(ModEntities.SAM_WILSON.get(), samAttributes);
+
+        AttributeSupplier thorAttributes = LivingEntity.createLivingAttributes()
+                .add(Attributes.MAX_HEALTH, 160.0D).add(Attributes.MOVEMENT_SPEED, 0.32D)
+                .add(Attributes.FOLLOW_RANGE, 48.0D).add(Attributes.ATTACK_DAMAGE, 22.0D)
+                .add(Attributes.ARMOR, 16.0D).add(Attributes.KNOCKBACK_RESISTANCE, 0.9D).build();
+        event.put(ModEntities.THOR.get(), thorAttributes);
     }
 }
