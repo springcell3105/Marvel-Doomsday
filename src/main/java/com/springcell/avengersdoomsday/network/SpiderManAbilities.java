@@ -57,9 +57,9 @@ public final class SpiderManAbilities {
         }
 
         // Climb vertical surfaces by moving upward while pressing into a wall.
-        if (player.horizontalCollision && !player.onGround() && !player.isInWater()) {
+        if (player.horizontalCollision && !player.isInWater() && !player.isSpectator()) {
             Vec3 velocity = player.getDeltaMovement();
-            player.setDeltaMovement(velocity.x * 0.8D, Math.max(velocity.y, 0.20D), velocity.z * 0.8D);
+            player.setDeltaMovement(velocity.x * 0.8D, Math.max(velocity.y, 0.24D), velocity.z * 0.8D);
             player.fallDistance = 0.0F;
             player.connection.send(new ClientboundSetEntityMotionPacket(player));
         }
