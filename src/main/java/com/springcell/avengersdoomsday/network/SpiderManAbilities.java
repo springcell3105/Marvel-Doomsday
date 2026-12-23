@@ -10,6 +10,8 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
+import org.joml.Vector3f;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -115,7 +117,7 @@ public final class SpiderManAbilities {
         player.setDeltaMovement(velocity);
         player.connection.send(new ClientboundSetEntityMotionPacket(player));
 
-        cooldowns.webSwing = 10;
+        cooldowns.webSwing = 2;
         player.displayClientMessage(Component.literal("Ağla savruluyorsun!"), true);
     }
 
@@ -127,8 +129,10 @@ public final class SpiderManAbilities {
         int points = Math.max(2, Math.min(40, (int) (distance * 2.0D)));
         for (int i = 0; i <= points; i++) {
             Vec3 point = start.add(delta.scale(i / (double) points));
-            level.sendParticles(ParticleTypes.SNOWFLAKE,
-                    point.x, point.y, point.z, 1, 0.015D, 0.015D, 0.015D, 0.0D);
+            level.sendParticles(new DustParticleOptions(new Vector3f(0.92F, 0.92F, 0.92F), 0.75F),
+                    point.x, point.y, point.z, 2, 0.012D, 0.012D, 0.012D, 0.0D);
+            level.sendParticles(ParticleTypes.CRIT,
+                    point.x, point.y, point.z, 1, 0.008D, 0.008D, 0.008D, 0.0D);
         }
     }
 
