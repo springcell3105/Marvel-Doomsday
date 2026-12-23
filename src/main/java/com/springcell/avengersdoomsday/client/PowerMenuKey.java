@@ -46,22 +46,44 @@ public final class PowerMenuKey {
                 minecraft.setScreen(new PowerSelectionScreen());
             }
         }
-        if (minecraft.player == null || minecraft.screen != null
-                || !"ant_man".equals(PowerSelection.getSelectedPower())) return;
-        while (SHRINK.get().consumeClick()) {
-            if (PowerHud.isCooldownReady()) {
-                ClientPacketDistributor.sendToServer(new AbilityPayload(1));
-                PowerHud.startCooldown();
+        if (minecraft.player == null || minecraft.screen != null) return;
+
+        String selected = PowerSelection.getSelectedPower();
+        if ("ant_man".equals(selected)) {
+            while (SHRINK.get().consumeClick()) {
+                if (PowerHud.isCooldownReady()) {
+                    ClientPacketDistributor.sendToServer(new AbilityPayload(1));
+                    PowerHud.startCooldown();
+                }
             }
-        }
-        while (GIANT.get().consumeClick()) {
-            if (PowerHud.isCooldownReady()) {
-                ClientPacketDistributor.sendToServer(new AbilityPayload(2));
-                PowerHud.startCooldown();
+            while (GIANT.get().consumeClick()) {
+                if (PowerHud.isCooldownReady()) {
+                    ClientPacketDistributor.sendToServer(new AbilityPayload(2));
+                    PowerHud.startCooldown();
+                }
             }
-        }
-        while (NORMAL.get().consumeClick()) {
-            ClientPacketDistributor.sendToServer(new AbilityPayload(3));
+            while (NORMAL.get().consumeClick()) {
+                ClientPacketDistributor.sendToServer(new AbilityPayload(3));
+            }
+        } else if ("spider_man".equals(selected)) {
+            while (SHRINK.get().consumeClick()) {
+                if (PowerHud.isSpiderCooldownReady(11)) {
+                    ClientPacketDistributor.sendToServer(new AbilityPayload(11));
+                    PowerHud.startSpiderCooldown(11);
+                }
+            }
+            while (GIANT.get().consumeClick()) {
+                if (PowerHud.isSpiderCooldownReady(12)) {
+                    ClientPacketDistributor.sendToServer(new AbilityPayload(12));
+                    PowerHud.startSpiderCooldown(12);
+                }
+            }
+            while (NORMAL.get().consumeClick()) {
+                if (PowerHud.isSpiderCooldownReady(13)) {
+                    ClientPacketDistributor.sendToServer(new AbilityPayload(13));
+                    PowerHud.startSpiderCooldown(13);
+                }
+            }
         }
     }
 }
