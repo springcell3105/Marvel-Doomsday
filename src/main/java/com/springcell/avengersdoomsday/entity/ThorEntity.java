@@ -22,7 +22,7 @@ public final class ThorEntity extends AvengerEntity {
             net.minecraft.world.entity.LightningBolt lightning =
                     EntityType.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
             if (lightning != null) {
-                lightning.moveTo(target.getX(), target.getY(), target.getZ());
+                lightning.setPos(target.getX(), target.getY(), target.getZ());
                 serverLevel.addFreshEntity(lightning);
             }
         }
