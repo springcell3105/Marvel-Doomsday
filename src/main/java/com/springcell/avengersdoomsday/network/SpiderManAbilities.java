@@ -1,12 +1,14 @@
 package com.springcell.avengersdoomsday.network;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -34,6 +36,22 @@ public final class SpiderManAbilities {
             case 12 -> webSwing(player, cooldowns);
             case 13 -> spiderSense(player, cooldowns);
             default -> { }
+        }
+    }
+
+    // Passive Spider-Man powers, called while this power set is selected.
+    public static void applyPassiveAbilities(ServerPlayer player) {
+        if (player.tickCount % 20 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 40, 1, true, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 40, 0, true, false, true));
+        }
+
+        // Climb vertical surfaces by moving upward while pressing into a wall.
+        if (player.horizontalCollision && !player.onGround() && !player.isInWater()) {
+            Vec3 velocity = player.getDeltaMovement();
+            player.setDeltaMovement(velocity.x * 0.8D, Math.max(velocity.y, 0.20D), velocity.z * 0.8D);
+            player.fallDistance = 0.0F;
+            player.connection.send(new ClientboundSetEntityMotionPacket(player));
         }
     }
 
@@ -74,16 +92,24 @@ public final class SpiderManAbilities {
     private static void webSwing(ServerPlayer player, Cooldowns cooldowns) {
         if (cooldowns.webSwing > 0) return;
 
-        Vec3 eye = player.getEyePosition();
-        Vec3 targetPoint = player.pick(30.0D, 1.0F, false).getLocation();
-        Vec3 direction = targetPoint.subtract(eye);
-        if (direction.lengthSqr() < 0.01D) {
-            direction = player.getLookAngle();
+        HitResult hit = player.pick(30.0D, 1.0F, false);
+        Vec3 targetPoint;
+        if (hit.getType() == HitResult.Type.BLOCK) {
+            targetPoint = hit.getLocation();
+        } else {
+            // Still provides a forward web-launch if no block is directly under the crosshair.
+            targetPoint = player.getEyePosition().add(player.getLookAngle().scale(30.0D));
         }
-        direction = direction.normalize();
 
-        Vec3 boost = direction.scale(1.65D).add(0.0D, 0.42D, 0.0D);
-        player.setDeltaMovement(player.getDeltaMovement().scale(0.25D).add(boost));
+        Vec3 towardAnchor = targetPoint.subtract(player.position());
+        if (towardAnchor.lengthSqr() < 0.01D) {
+            towardAnchor = player.getLookAngle();
+        }
+        Vec3 pull = towardAnchor.normalize().scale(1.85D).add(0.0D, 0.48D, 0.0D);
+        Vec3 velocity = player.getDeltaMovement().scale(0.30D).add(pull);
+        player.setDeltaMovement(velocity);
+        player.connection.send(new ClientboundSetEntityMotionPacket(player));
+
         cooldowns.webSwing = 100;
         player.displayClientMessage(Component.literal("Ağla savruluyorsun!"), true);
     }
