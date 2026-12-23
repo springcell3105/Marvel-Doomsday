@@ -3,10 +3,12 @@ package com.springcell.avengersdoomsday;
 import com.mojang.logging.LogUtils;
 import com.springcell.avengersdoomsday.entity.ModEntities;
 import com.springcell.avengersdoomsday.entity.ModItems;
+import com.springcell.avengersdoomsday.command.StartCommand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import org.slf4j.Logger;
@@ -19,6 +21,7 @@ public final class MarvelDoomsday {
     public MarvelDoomsday(IEventBus modEventBus) {
         ModEntities.ENTITY_TYPES.register(modEventBus);
         ModItems.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(StartCommand::register);
         modEventBus.addListener(this::registerEntityAttributes);
         LOGGER.info("Marvel: Doomsday has been loaded. The multiverse is assembling...");
     }
