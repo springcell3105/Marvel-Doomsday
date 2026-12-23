@@ -40,8 +40,7 @@ public final class AntManAbilities {
         if (!"ant_man".equals(state.power)) return;
         if (action == 3) {
             setNormal(player, state, false);
-            state.power = "none";
-            clearPowerTab(player);
+            updateTabName(player, state);
             return;
         }
         if (state.cooldown > 0 || (action != 1 && action != 2)) return;
