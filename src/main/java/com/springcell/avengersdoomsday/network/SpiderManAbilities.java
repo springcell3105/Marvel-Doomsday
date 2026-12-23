@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -103,11 +104,31 @@ public final class SpiderManAbilities {
         if (cooldowns.webSwing > 0) return;
 
         HitResult hit = player.pick(30.0D, 1.0F, false);
+
+        // If the web hits a living target, pull that target toward Spider-Man.
+        if (hit instanceof EntityHitResult entityHit
+                && entityHit.getEntity() instanceof LivingEntity target
+                && target.isAlive() && target != player) {
+            Vec3 targetPoint = target.getBoundingBox().getCenter();
+            spawnWebLine(player, player.getEyePosition(), targetPoint);
+
+            Vec3 towardPlayer = player.position().subtract(target.position());
+            if (towardPlayer.lengthSqr() > 0.01D) {
+                Vec3 pull = towardPlayer.normalize().scale(1.35D).add(0.0D, 0.28D, 0.0D);
+                target.setDeltaMovement(target.getDeltaMovement().scale(0.25D).add(pull));
+                target.hasImpulse = true;
+            }
+            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1, false, true, true));
+            cooldowns.webSwing = 2;
+            player.displayClientMessage(Component.literal("Ağ hedefi sana doğru çekiyor!"), true);
+            return;
+        }
+
         Vec3 targetPoint;
         if (hit.getType() == HitResult.Type.BLOCK) {
             targetPoint = hit.getLocation();
         } else {
-            // Still provides a forward web-launch if no block is directly under the crosshair.
+            // Still provides a forward web-launch if no entity or block is directly targeted.
             targetPoint = player.getEyePosition().add(player.getLookAngle().scale(30.0D));
         }
 
