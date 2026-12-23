@@ -69,19 +69,21 @@ public final class AntManAbilities {
             state.form = "small";
             state.duration = 1200;
             player.getAttribute(Attributes.SCALE).setBaseValue(0.25D);
-            player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.18D);
-            player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(0.5D);
+            player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.22D);
+            player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(2.0D);
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 1200, 0, false, false, true));
         } else {
             state.form = "giant";
             state.duration = 600;
-            player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40.0D);
-            player.setHealth(Math.min(40.0F, player.getHealth() + 20.0F));
+            player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60.0D);
+            player.setHealth(Math.min(60.0F, player.getHealth() + 40.0F));
             player.getAttribute(Attributes.SCALE).setBaseValue(3.0D);
-            player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.16D);
-            player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(12.0D);
-            player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).setBaseValue(6.0D);
-            player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE).setBaseValue(8.0D);
-            player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 600, 1, false, false, true));
+            player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.20D);
+            player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(20.0D);
+            player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).setBaseValue(8.0D);
+            player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE).setBaseValue(10.0D);
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 600, 1, false, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 600, 2, false, false, true));
         }
     }
 
