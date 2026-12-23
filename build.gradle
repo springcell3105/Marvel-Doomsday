@@ -60,7 +60,15 @@ tasks.register('decodeSpiderManSkin') {
         spiderManItemDir.mkdirs()
         def encoded = spiderManSkinSource.text.trim()
         def skinBytes = java.util.Base64.decoder.decode(encoded)
-        new File(spiderManOutputDir, 'spiderman.png').bytes = skinBytes
+        // Player skins are 64x64, while humanoid equipment layers use the 64x32 armor UV layout.
+        def skinImage = javax.imageio.ImageIO.read(new ByteArrayInputStream(skinBytes))
+        if (skinImage == null || skinImage.width != 64 || skinImage.height != 64) {
+            throw new GradleException('Spider-Man skin must be a 64x64 PNG')
+        }
+        def armorLayer = skinImage.getSubimage(0, 0, 64, 32)
+        def armorFile = new File(spiderManOutputDir, 'spiderman.png')
+        javax.imageio.ImageIO.write(armorLayer, 'png', armorFile)
+        // Keep the full player skin for the inventory item icon.
         new File(spiderManItemDir, 'spiderman_suit.png').bytes = skinBytes
     }
 }
