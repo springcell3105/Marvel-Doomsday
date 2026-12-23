@@ -62,9 +62,14 @@ public final class SteveRogersEntity extends PathfinderMob {
             serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Belirli bir şehirde olmamız gerekmiyor. Bu bölgeyi güvenli hâle getireceğiz. Hazır ol!"));
             serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: İşte oradalar! Doombotlar yaklaşıyor. İnsanları koru ve hepsini etkisiz hâle getir!"));
             if (this.level() instanceof ServerLevel serverLevel) {
-                spawnChapterOneDoombots(serverLevel, player);
+                int spawned = spawnChapterOneDoombots(serverLevel, player);
+                if (spawned > 0) {
+                    serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: " + spawned + " Doombot bölgeye indi. Harekete geç!"));
+                    CHAPTER_ONE_STAGE.put(player.getUUID(), 3);
+                } else {
+                    serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Sinyal kesildi! Doombotlar bu noktaya ulaşamadı. Biraz açık alana geç ve benimle tekrar konuş."));
+                }
             }
-            CHAPTER_ONE_STAGE.put(player.getUUID(), 3);
         } else if (stage == 3) {
             long remaining = this.level().getEntitiesOfClass(DoombotEntity.class,
                     player.getBoundingBox().inflate(64.0D)).stream().filter(Monster::isAlive).count();
@@ -81,18 +86,40 @@ public final class SteveRogersEntity extends PathfinderMob {
         return InteractionResult.SUCCESS;
     }
 
-    private void spawnChapterOneDoombots(ServerLevel serverLevel, Player player) {
-        double[][] offsets = {{8.0D, 0.0D}, {-8.0D, 2.0D}, {2.0D, -9.0D}};
+    private int spawnChapterOneDoombots(ServerLevel serverLevel, Player player) {
+        double[][] offsets = {
+                {8.0D, 0.0D}, {-8.0D, 2.0D}, {2.0D, -9.0D},
+                {11.0D, 5.0D}, {-11.0D, -5.0D}, {5.0D, 11.0D},
+                {-5.0D, -11.0D}, {13.0D, -3.0D}, {-13.0D, 3.0D}
+        };
+        int spawned = 0;
+
         for (double[] offset : offsets) {
-            BlockPos spawnPos = BlockPos.containing(player.getX() + offset[0], player.getY(),
-                    player.getZ() + offset[1]);
-            BlockPos surface = serverLevel.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawnPos);
-            DoombotEntity doombot = ModEntities.DOOMBOT.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
-            if (doombot != null) {
-                doombot.setPos(surface.getX() + 0.5D, surface.getY(), surface.getZ() + 0.5D);
-                doombot.setYRot(serverLevel.random.nextFloat() * 360.0F);
-                serverLevel.addFreshEntity(doombot);
+            if (spawned >= 3) {
+                break;
+            }
+
+            BlockPos searchPos = BlockPos.containing(
+                    player.getX() + offset[0], player.getY(), player.getZ() + offset[1]);
+            BlockPos surface = serverLevel.getHeightmapPos(
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, searchPos);
+
+            DoombotEntity doombot = ModEntities.DOOMBOT.get().create(
+                    serverLevel, EntitySpawnReason.TRIGGERED);
+            if (doombot == null) {
+                continue;
+            }
+
+            doombot.setPos(surface.getX() + 0.5D, surface.getY(), surface.getZ() + 0.5D);
+            doombot.setYRot(serverLevel.random.nextFloat() * 360.0F);
+            doombot.setPersistenceRequired();
+
+            // Only add the mob at a position where its full hitbox is clear.
+            if (serverLevel.noCollision(doombot) && serverLevel.addFreshEntity(doombot)) {
+                spawned++;
             }
         }
+
+        return spawned;
     }
 }
