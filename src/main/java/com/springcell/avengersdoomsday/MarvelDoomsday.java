@@ -2,6 +2,7 @@ package com.springcell.avengersdoomsday;
 
 import com.mojang.logging.LogUtils;
 import com.springcell.avengersdoomsday.entity.ModEntities;
+import com.springcell.avengersdoomsday.entity.ModItems;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -17,6 +18,7 @@ public final class MarvelDoomsday {
 
     public MarvelDoomsday(IEventBus modEventBus) {
         ModEntities.ENTITY_TYPES.register(modEventBus);
+        ModItems.register(modEventBus);
         modEventBus.addListener(this::registerEntityAttributes);
         LOGGER.info("Marvel: Doomsday has been loaded. The multiverse is assembling...");
     }
