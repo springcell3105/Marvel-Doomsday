@@ -65,9 +65,29 @@ tasks.register('decodeSpiderManSkin') {
         if (skinImage == null || skinImage.width != 64 || skinImage.height != 64) {
             throw new GradleException('Spider-Man skin must be a 64x64 PNG')
         }
-        def armorLayer = skinImage.getSubimage(0, 0, 64, 32)
-        def armorFile = new File(spiderManOutputDir, 'spiderman.png')
-        javax.imageio.ImageIO.write(armorLayer, 'png', armorFile)
+        // Build four independent 64x32 armor UV textures from the matching player-skin regions.
+        def blank = { new java.awt.image.BufferedImage(64, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB) }
+        def copy = { target, sx, sy, w, h, dx, dy ->
+            target.createGraphics().with { g ->
+                g.drawImage(skinImage, dx, dy, dx + w, dy + h, sx, sy, sx + w, sy + h, null)
+                dispose()
+            }
+        }
+        def helmet = blank()
+        copy(helmet, 32, 0, 16, 16, 0, 0) // Spider-Man head overlay
+        def chest = blank()
+        copy(chest, 16, 16, 24, 16, 16, 16) // torso
+        copy(chest, 40, 16, 16, 16, 40, 16) // right arm
+        copy(chest, 32, 48, 16, 16, 32, 0) // left arm
+        def legs = blank()
+        copy(legs, 0, 16, 16, 16, 0, 16) // right leg
+        copy(legs, 16, 48, 16, 16, 16, 0) // left leg
+        def boots = blank()
+        copy(boots, 0, 16, 16, 16, 0, 16)
+        copy(boots, 16, 48, 16, 16, 16, 0)
+        [helmet: helmet, chestplate: chest, leggings: legs, boots: boots].each { name, image ->
+            javax.imageio.ImageIO.write(image, 'png', new File(spiderManOutputDir, "spiderman_${name}.png"))
+        }
         // Keep the full player skin for the inventory item icon.
         new File(spiderManItemDir, 'spiderman_suit.png').bytes = skinBytes
     }
