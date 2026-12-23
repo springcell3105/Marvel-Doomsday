@@ -46,7 +46,7 @@ public final class SteveRogersEntity extends PathfinderMob {
         if (hit && target.isAlive()) {
             net.minecraft.world.entity.LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
             if (lightning != null) {
-                lightning.moveTo(target.getX(), target.getY(), target.getZ());
+                lightning.setPos(target.getX(), target.getY(), target.getZ());
                 serverLevel.addFreshEntity(lightning);
             }
         }
