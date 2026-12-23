@@ -84,7 +84,6 @@ public final class SpiderManAbilities {
 
         Vec3 boost = direction.scale(1.65D).add(0.0D, 0.42D, 0.0D);
         player.setDeltaMovement(player.getDeltaMovement().scale(0.25D).add(boost));
-        player.hasImpulse = true;
         cooldowns.webSwing = 100;
         player.displayClientMessage(Component.literal("Ağla savruluyorsun!"), true);
     }
