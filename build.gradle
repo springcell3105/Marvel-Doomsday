@@ -49,18 +49,19 @@ sourceSets.main.resources {
     exclude 'src/generated/**/.cache'
 }
 
+def spiderManSkinSource = file('src/main/resources/spiderman_skin.b64')
+def spiderManOutputDir = layout.buildDirectory.dir('generated/spidermanResources/assets/avengers_doomsday/textures/entity/equipment').get().asFile
+def spiderManItemDir = layout.buildDirectory.dir('generated/spidermanResources/assets/avengers_doomsday/textures/item').get().asFile
 tasks.register('decodeSpiderManSkin') {
-    inputs.file('src/main/resources/spiderman_skin.b64')
+    inputs.file(spiderManSkinSource)
     outputs.dir(layout.buildDirectory.dir('generated/spidermanResources'))
-    def outputDir = layout.buildDirectory.dir('generated/spidermanResources/assets/avengers_doomsday/textures/entity/equipment').get().asFile
-    def itemDir = layout.buildDirectory.dir('generated/spidermanResources/assets/avengers_doomsday/textures/item').get().asFile
     doLast {
-        outputDir.mkdirs()
-        itemDir.mkdirs()
-        def encoded = file('src/main/resources/spiderman_skin.b64').text.trim()
+        spiderManOutputDir.mkdirs()
+        spiderManItemDir.mkdirs()
+        def encoded = spiderManSkinSource.text.trim()
         def skinBytes = java.util.Base64.decoder.decode(encoded)
-        new File(outputDir, 'spiderman.png').bytes = skinBytes
-        new File(itemDir, 'spiderman_suit.png').bytes = skinBytes
+        new File(spiderManOutputDir, 'spiderman.png').bytes = skinBytes
+        new File(spiderManItemDir, 'spiderman_suit.png').bytes = skinBytes
     }
 }
 
