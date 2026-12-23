@@ -26,7 +26,7 @@ public final class StartCommand {
 
     private static int start(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = (ServerLevel) player.level();
 
         BlockPos target = level.getHeightmapPos(
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -47,7 +47,9 @@ public final class StartCommand {
                 source.sendFailure(Component.literal("Steve Rogers oluşturulamadı."));
                 return 0;
             }
-            steve.moveTo(x, y, z, player.getYRot(), 0.0F);
+            steve.setPos(x, y, z);
+            steve.setYRot(player.getYRot());
+            steve.setYHeadRot(player.getYRot());
             steve.setPersistenceRequired();
             if (!level.noCollision(steve) || !level.addFreshEntity(steve)) {
                 source.sendFailure(Component.literal("Steve için uygun bir yer bulunamadı. Açık bir alanda tekrar /start yaz."));
