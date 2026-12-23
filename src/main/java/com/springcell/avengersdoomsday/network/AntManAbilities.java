@@ -7,6 +7,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -60,6 +62,9 @@ public final class AntManAbilities {
             player.getAttribute(Attributes.SCALE).setBaseValue(3.0D);
             player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.16D);
             player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(12.0D);
+            player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).setBaseValue(6.0D);
+            player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE).setBaseValue(8.0D);
+            player.addEffect(new MobEffectInstance(MobEffects.JUMP, 600, 1, false, false, true));
         }
     }
 
@@ -71,6 +76,9 @@ public final class AntManAbilities {
         player.getAttribute(Attributes.SCALE).setBaseValue(1.0D);
         player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.1D);
         player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1.0D);
+        player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).setBaseValue(3.0D);
+        player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE).setBaseValue(4.5D);
+        player.removeEffect(MobEffects.JUMP);
         if (resetCooldown) state.cooldown = 0;
     }
 
