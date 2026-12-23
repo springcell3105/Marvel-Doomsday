@@ -62,8 +62,6 @@ public final class PowerMenuKey {
         }
         while (NORMAL.get().consumeClick()) {
             ClientPacketDistributor.sendToServer(new AbilityPayload(3));
-            PowerSelection.setSelectedPower("none");
-            PowerHud.clearCooldown();
         }
     }
 }
