@@ -34,7 +34,24 @@ public final class AntManAbilities {
         if (!(context.player() instanceof ServerPlayer player)) return;
         State state = STATES.computeIfAbsent(player.getUUID(), id -> new State());
         int action = payload.action();
+
+        if (action >= 10) {
+            if (action == 10) {
+                if ("ant_man".equals(state.power) && !"normal".equals(state.form)) {
+                    setNormal(player, state, false);
+                }
+                state.power = "spider_man";
+                updateTabName(player, state);
+            } else if ("spider_man".equals(state.power)) {
+                SpiderManAbilities.handle(action, player);
+            }
+            return;
+        }
+
         if (action == 0) {
+            if ("ant_man".equals(state.power) && !"normal".equals(state.form)) {
+                setNormal(player, state, false);
+            }
             state.power = "ant_man";
             updateTabName(player, state);
             return;
@@ -83,6 +100,8 @@ public final class AntManAbilities {
     }
 
     private static void updateTabName(ServerPlayer player, State state) {
+        clearPowerTab(player);
+        clearSpiderManTab(player);
         if ("ant_man".equals(state.power)) {
             Scoreboard scoreboard = player.level().getScoreboard();
             PlayerTeam team = scoreboard.getPlayerTeam("antman_power");
@@ -90,11 +109,15 @@ public final class AntManAbilities {
                 team = scoreboard.addPlayerTeam("antman_power");
                 team.setPlayerPrefix(Component.literal("[Ant-Man] ").withStyle(ChatFormatting.GREEN));
             }
-            if (scoreboard.getPlayersTeam(player.getScoreboardName()) != team) {
-                scoreboard.addPlayerToTeam(player.getScoreboardName(), team);
+            scoreboard.addPlayerToTeam(player.getScoreboardName(), team);
+        } else if ("spider_man".equals(state.power)) {
+            Scoreboard scoreboard = player.level().getScoreboard();
+            PlayerTeam team = scoreboard.getPlayerTeam("spiderman_power");
+            if (team == null) {
+                team = scoreboard.addPlayerTeam("spiderman_power");
+                team.setPlayerPrefix(Component.literal("[Spider-Man] ").withStyle(ChatFormatting.RED));
             }
-        } else {
-            clearPowerTab(player);
+            scoreboard.addPlayerToTeam(player.getScoreboardName(), team);
         }
     }
 
@@ -106,16 +129,26 @@ public final class AntManAbilities {
         }
     }
 
+    private static void clearSpiderManTab(ServerPlayer player) {
+        Scoreboard scoreboard = player.level().getScoreboard();
+        PlayerTeam team = scoreboard.getPlayerTeam("spiderman_power");
+        if (team != null && scoreboard.getPlayersTeam(player.getScoreboardName()) == team) {
+            scoreboard.removePlayerFromTeam(player.getScoreboardName(), team);
+        }
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         State state = STATES.get(player.getUUID());
-        if (state == null || !"ant_man".equals(state.power)) return;
-        updateTabName(player, state);
-        if (state.cooldown > 0) state.cooldown--;
-        if (state.duration > 0) {
-            state.duration--;
-            if (state.duration == 0) setNormal(player, state, false);
+        if (state == null) return;
+        if ("ant_man".equals(state.power)) {
+            updateTabName(player, state);
+            if (state.cooldown > 0) state.cooldown--;
+            if (state.duration > 0) {
+                state.duration--;
+                if (state.duration == 0) setNormal(player, state, false);
+            }
         }
     }
 }
