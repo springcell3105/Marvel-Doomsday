@@ -1,3 +1,8 @@
 {
-  "entity.avengers_doomsday.doombot": "Doombot"
+  "entity.avengers_doomsday.doombot": "Doombot",
+  "key.avengers_doomsday.spiderman_suit": "Spider-Man: Kostümü Giy/Çıkar",
+  "item.avengers_doomsday.spiderman_helmet": "Spider-Man Maskesi",
+  "item.avengers_doomsday.spiderman_chestplate": "Spider-Man Gövde Zırhı",
+  "item.avengers_doomsday.spiderman_leggings": "Spider-Man Pantolonu",
+  "item.avengers_doomsday.spiderman_boots": "Spider-Man Botları"
 }
