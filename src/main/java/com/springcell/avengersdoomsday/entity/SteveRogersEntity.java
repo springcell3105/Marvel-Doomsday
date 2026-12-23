@@ -60,8 +60,6 @@ public final class SteveRogersEntity extends PathfinderMob {
         } else if (stage == 1) {
             serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Yakındaki bir yerleşim yerinden acil yardım çağrısı aldık. Doombotlar ortaya çıkmış ve insanlara saldırıyor."));
             serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Belirli bir şehirde olmamız gerekmiyor. Bu bölgeyi güvenli hâle getireceğiz. Hazır ol!"));
-            CHAPTER_ONE_STAGE.put(player.getUUID(), 2);
-        } else if (stage == 2) {
             serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: İşte oradalar! Doombotlar yaklaşıyor. İnsanları koru ve hepsini etkisiz hâle getir!"));
             if (this.level() instanceof ServerLevel serverLevel) {
                 spawnChapterOneDoombots(serverLevel, player);
