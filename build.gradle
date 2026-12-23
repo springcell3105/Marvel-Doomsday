@@ -44,6 +44,7 @@ dependencies {
 sourceSets.main.resources {
     srcDir 'src/generated/resources'
     srcDir layout.buildDirectory.dir('generated/spidermanResources')
+    srcDir layout.buildDirectory.dir('generated/weaponResources')
 
     exclude '**/*.bbmodel'
     exclude 'src/generated/**/.cache'
@@ -93,7 +94,19 @@ tasks.register('decodeSpiderManSkin') {
     }
 }
 
+def stormbreakerTextureSource = file('src/main/resources/stormbreaker_texture.b64')
+tasks.register('decodeStormbreakerTexture') {
+    inputs.file(stormbreakerTextureSource)
+    outputs.file(layout.buildDirectory.file('generated/weaponResources/assets/avengers_doomsday/textures/item/stormbreaker.png'))
+    doLast {
+        def output = layout.buildDirectory.file('generated/weaponResources/assets/avengers_doomsday/textures/item/stormbreaker.png').get().asFile
+        output.parentFile.mkdirs()
+        output.bytes = java.util.Base64.decoder.decode(stormbreakerTextureSource.text.trim())
+    }
+}
+
 tasks.named('processResources').configure {
+    dependsOn 'decodeStormbreakerTexture'
     dependsOn 'decodeSpiderManSkin'
 }
 
