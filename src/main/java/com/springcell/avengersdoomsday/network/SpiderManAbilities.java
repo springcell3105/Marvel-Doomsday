@@ -52,8 +52,8 @@ public final class SpiderManAbilities {
     // Passive Spider-Man powers, called while this power set is selected.
     public static void applyPassiveAbilities(ServerPlayer player) {
         if (player.tickCount % 20 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 40, 1, true, false, true));
-            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 40, 0, true, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 40, 2, true, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 40, 2, true, false, true));
         }
 
         // Climb vertical surfaces by moving upward while pressing into a wall.
