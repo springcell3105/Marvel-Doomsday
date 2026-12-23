@@ -1,6 +1,9 @@
 package com.springcell.avengersdoomsday.network;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import com.springcell.avengersdoomsday.entity.ModItems;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -24,6 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @EventBusSubscriber(modid = "avengers_doomsday")
 public final class SpiderManAbilities {
     private static final Map<UUID, Cooldowns> COOLDOWNS = new ConcurrentHashMap<>();
+    private static final Map<UUID, ItemStack[]> STORED_ARMOR = new ConcurrentHashMap<>();
 
     private SpiderManAbilities() {}
 
@@ -39,6 +43,7 @@ public final class SpiderManAbilities {
             case 11 -> webShot(player, cooldowns);
             case 12 -> webSwing(player, cooldowns);
             case 13 -> spiderSense(player, cooldowns);
+            case 14 -> toggleSuit(player);
             default -> { }
         }
     }
@@ -119,6 +124,33 @@ public final class SpiderManAbilities {
 
         cooldowns.webSwing = 2;
         player.displayClientMessage(Component.literal("Ağla savruluyorsun!"), true);
+    }
+
+
+    private static void toggleSuit(ServerPlayer player) {
+        UUID id = player.getUUID();
+        ItemStack[] previous = STORED_ARMOR.remove(id);
+        if (previous != null) {
+            player.setItemSlot(EquipmentSlot.HEAD, previous[0]);
+            player.setItemSlot(EquipmentSlot.CHEST, previous[1]);
+            player.setItemSlot(EquipmentSlot.LEGS, previous[2]);
+            player.setItemSlot(EquipmentSlot.FEET, previous[3]);
+            player.displayClientMessage(Component.literal("Spider-Man kostümü çıkarıldı."), true);
+            return;
+        }
+
+        ItemStack[] saved = new ItemStack[] {
+                player.getItemBySlot(EquipmentSlot.HEAD).copy(),
+                player.getItemBySlot(EquipmentSlot.CHEST).copy(),
+                player.getItemBySlot(EquipmentSlot.LEGS).copy(),
+                player.getItemBySlot(EquipmentSlot.FEET).copy()
+        };
+        STORED_ARMOR.put(id, saved);
+        player.setItemSlot(EquipmentSlot.HEAD, ModItems.SPIDERMAN_HELMET.get().getDefaultInstance());
+        player.setItemSlot(EquipmentSlot.CHEST, ModItems.SPIDERMAN_CHESTPLATE.get().getDefaultInstance());
+        player.setItemSlot(EquipmentSlot.LEGS, ModItems.SPIDERMAN_LEGGINGS.get().getDefaultInstance());
+        player.setItemSlot(EquipmentSlot.FEET, ModItems.SPIDERMAN_BOOTS.get().getDefaultInstance());
+        player.displayClientMessage(Component.literal("Spider-Man kostümü giyildi!"), true);
     }
 
     // Draw a visible white web-like particle strand from the player's hand/eyes to the target point.
