@@ -21,5 +21,13 @@ public final class ModEntities {
             ENTITY_TYPES.registerEntityType("doctor_doom", DoctorDoomEntity::new, MobCategory.CREATURE,
                     builder -> builder.sized(0.6F, 1.95F).clientTrackingRange(8));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<SamWilsonEntity>> SAM_WILSON =
+            ENTITY_TYPES.registerEntityType("sam_wilson", SamWilsonEntity::new, MobCategory.CREATURE,
+                    builder -> builder.sized(0.6F, 1.8F).clientTrackingRange(8));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ThorEntity>> THOR =
+            ENTITY_TYPES.registerEntityType("thor", ThorEntity::new, MobCategory.CREATURE,
+                    builder -> builder.sized(0.6F, 1.95F).clientTrackingRange(8));
+
     private ModEntities() {}
 }
