@@ -23,6 +23,7 @@ public final class PowerMenuKey {
     private static final Lazy<KeyMapping> SHRINK = key("key.avengers_doomsday.antman_shrink", InputConstants.KEY_R);
     private static final Lazy<KeyMapping> GIANT = key("key.avengers_doomsday.antman_giant", InputConstants.KEY_F);
     private static final Lazy<KeyMapping> NORMAL = key("key.avengers_doomsday.antman_normal", InputConstants.KEY_G);
+    private static final Lazy<KeyMapping> SUIT = key("key.avengers_doomsday.spiderman_suit", InputConstants.KEY_H);
 
     private static Lazy<KeyMapping> key(String name, int code) {
         return Lazy.of(() -> new KeyMapping(name, InputConstants.Type.KEYSYM, code, CATEGORY));
@@ -36,6 +37,7 @@ public final class PowerMenuKey {
         event.register(SHRINK.get());
         event.register(GIANT.get());
         event.register(NORMAL.get());
+        event.register(SUIT.get());
         NeoForge.EVENT_BUS.addListener(PowerMenuKey::onClientTick);
     }
 
@@ -66,6 +68,9 @@ public final class PowerMenuKey {
                 ClientPacketDistributor.sendToServer(new AbilityPayload(3));
             }
         } else if ("spider_man".equals(selected)) {
+            while (SUIT.get().consumeClick()) {
+                ClientPacketDistributor.sendToServer(new AbilityPayload(14));
+            }
             while (SHRINK.get().consumeClick()) {
                 if (PowerHud.isSpiderCooldownReady(11)) {
                     ClientPacketDistributor.sendToServer(new AbilityPayload(11));
