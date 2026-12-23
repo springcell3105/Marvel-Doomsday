@@ -9,6 +9,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -83,6 +85,7 @@ public final class SpiderManAbilities {
             return;
         }
 
+        spawnWebLine(player, player.getEyePosition(), target.getBoundingBox().getCenter());
         target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 3, false, true, true));
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0, false, true, true));
         cooldowns.webShot = 60;
@@ -101,6 +104,8 @@ public final class SpiderManAbilities {
             targetPoint = player.getEyePosition().add(player.getLookAngle().scale(30.0D));
         }
 
+        spawnWebLine(player, player.getEyePosition(), targetPoint);
+
         Vec3 towardAnchor = targetPoint.subtract(player.position());
         if (towardAnchor.lengthSqr() < 0.01D) {
             towardAnchor = player.getLookAngle();
@@ -110,8 +115,21 @@ public final class SpiderManAbilities {
         player.setDeltaMovement(velocity);
         player.connection.send(new ClientboundSetEntityMotionPacket(player));
 
-        cooldowns.webSwing = 100;
+        cooldowns.webSwing = 10;
         player.displayClientMessage(Component.literal("Ağla savruluyorsun!"), true);
+    }
+
+    // Draw a visible white web-like particle strand from the player's hand/eyes to the target point.
+    private static void spawnWebLine(ServerPlayer player, Vec3 start, Vec3 end) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        Vec3 delta = end.subtract(start);
+        double distance = delta.length();
+        int points = Math.max(2, Math.min(40, (int) (distance * 2.0D)));
+        for (int i = 0; i <= points; i++) {
+            Vec3 point = start.add(delta.scale(i / (double) points));
+            level.sendParticles(ParticleTypes.SNOWFLAKE,
+                    point.x, point.y, point.z, 1, 0.015D, 0.015D, 0.015D, 0.0D);
+        }
     }
 
     private static void spiderSense(ServerPlayer player, Cooldowns cooldowns) {
