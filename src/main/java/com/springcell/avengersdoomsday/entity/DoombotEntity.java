@@ -34,6 +34,8 @@ public final class DoombotEntity extends Monster {
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, SteveRogersEntity.class, true));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SamWilsonEntity.class, true));
+        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, ThorEntity.class, true));
     }
 
     @Override
@@ -43,9 +45,7 @@ public final class DoombotEntity extends Monster {
     }
 
     private final class GreenEnergyBlastGoal extends Goal {
-        private GreenEnergyBlastGoal() {
-            this.setFlags(EnumSet.of(Flag.LOOK));
-        }
+        private GreenEnergyBlastGoal() { this.setFlags(EnumSet.of(Flag.LOOK)); }
 
         @Override
         public boolean canUse() {
@@ -62,32 +62,26 @@ public final class DoombotEntity extends Monster {
             var target = DoombotEntity.this.getTarget();
             if (target == null) return;
             DoombotEntity.this.getLookControl().setLookAt(target, 30.0F, 30.0F);
-
             Vec3 start = DoombotEntity.this.getEyePosition();
             Vec3 end = target.getEyePosition();
             Vec3 direction = end.subtract(start);
             double length = direction.length();
             if (length < 0.001D) return;
             Vec3 step = direction.normalize().scale(0.25D);
-
             if (DoombotEntity.this.level() instanceof ServerLevel serverLevel) {
                 Vec3 point = start;
                 for (double travelled = 0.0D; travelled < length; travelled += 0.25D) {
-                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                            point.x, point.y, point.z, 3, 0.035D, 0.035D, 0.035D, 0.0D);
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, point.x, point.y, point.z,
+                            3, 0.035D, 0.035D, 0.035D, 0.0D);
                     point = point.add(step);
                 }
-                serverLevel.sendParticles(ParticleTypes.CRIT,
-                        end.x, end.y, end.z, 12, 0.25D, 0.25D, 0.25D, 0.08D);
+                serverLevel.sendParticles(ParticleTypes.CRIT, end.x, end.y, end.z,
+                        12, 0.25D, 0.25D, 0.25D, 0.08D);
             }
-
             target.hurt(DoombotEntity.this.damageSources().mobAttack(DoombotEntity.this), 12.0F);
             energyBlastCooldown = 40;
         }
 
-        @Override
-        public boolean canContinueToUse() {
-            return false;
-        }
+        @Override public boolean canContinueToUse() { return false; }
     }
 }
