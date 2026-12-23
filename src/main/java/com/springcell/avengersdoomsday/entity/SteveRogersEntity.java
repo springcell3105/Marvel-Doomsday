@@ -8,6 +8,9 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -33,6 +36,21 @@ public final class SteveRogersEntity extends PathfinderMob {
 
     public SteveRogersEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
+        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.MJOLNIR.get()));
+        this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+    }
+
+    @Override
+    public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
+        boolean hit = super.doHurtTarget(serverLevel, target);
+        if (hit && target.isAlive()) {
+            net.minecraft.world.entity.LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            if (lightning != null) {
+                lightning.moveTo(target.getX(), target.getY(), target.getZ());
+                serverLevel.addFreshEntity(lightning);
+            }
+        }
+        return hit;
     }
 
     @Override
