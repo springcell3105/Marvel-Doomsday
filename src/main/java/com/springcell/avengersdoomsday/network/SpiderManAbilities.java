@@ -116,7 +116,6 @@ public final class SpiderManAbilities {
             if (towardPlayer.lengthSqr() > 0.01D) {
                 Vec3 pull = towardPlayer.normalize().scale(1.35D).add(0.0D, 0.28D, 0.0D);
                 target.setDeltaMovement(target.getDeltaMovement().scale(0.25D).add(pull));
-                target.hasImpulse = true;
             }
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1, false, true, true));
             cooldowns.webSwing = 2;
@@ -182,7 +181,7 @@ public final class SpiderManAbilities {
         int points = Math.max(2, Math.min(40, (int) (distance * 2.0D)));
         for (int i = 0; i <= points; i++) {
             Vec3 point = start.add(delta.scale(i / (double) points));
-            level.sendParticles(new DustParticleOptions(new Vector3f(0.92F, 0.92F, 0.92F), 0.75F),
+            level.sendParticles(new DustParticleOptions(0xEBEBEB, 0.75F),
                     point.x, point.y, point.z, 2, 0.012D, 0.012D, 0.012D, 0.0D);
             level.sendParticles(ParticleTypes.CRIT,
                     point.x, point.y, point.z, 1, 0.008D, 0.008D, 0.008D, 0.0D);
