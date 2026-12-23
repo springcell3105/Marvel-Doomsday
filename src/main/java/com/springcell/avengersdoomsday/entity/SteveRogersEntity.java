@@ -54,15 +54,15 @@ public final class SteveRogersEntity extends PathfinderMob {
         int stage = CHAPTER_ONE_STAGE.getOrDefault(player.getUUID(), 0);
 
         if (stage == 0) {
-            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Geldin demek. New York'ta işler düşündüğümüzden kötü."));
-            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Avengers ekibi şehirdeki enerji patlamalarını araştırıyor."));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Geldin demek. Son günlerde dünyanın farklı yerlerinde açıklanamayan enerji patlamaları yaşanıyor."));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Bu patlamaların arkasında kimin olduğunu henüz bilmiyoruz. Ama izler bizi Doctor Doom'a götürüyor olabilir."));
             CHAPTER_ONE_STAGE.put(player.getUUID(), 1);
         } else if (stage == 1) {
-            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Times Square'den acil durum çağrısı aldık. Doombotlar sivillere saldırıyor."));
-            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Hazır ol. Birlikte gidiyoruz."));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Yakındaki bir yerleşim yerinden acil yardım çağrısı aldık. Doombotlar ortaya çıkmış ve insanlara saldırıyor."));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Belirli bir şehirde olmamız gerekmiyor. Bu bölgeyi güvenli hâle getireceğiz. Hazır ol!"));
             CHAPTER_ONE_STAGE.put(player.getUUID(), 2);
         } else if (stage == 2) {
-            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: Temas kuruldu! Doombotlar geliyor, savunmaya geç!"));
+            serverPlayer.sendSystemMessage(Component.literal("Steve Rogers: İşte oradalar! Doombotlar yaklaşıyor. İnsanları koru ve hepsini etkisiz hâle getir!"));
             if (this.level() instanceof ServerLevel serverLevel) {
                 spawnChapterOneDoombots(serverLevel, player);
             }
