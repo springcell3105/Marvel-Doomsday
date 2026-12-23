@@ -142,6 +142,10 @@ public final class AntManAbilities {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         State state = STATES.get(player.getUUID());
         if (state == null) return;
+        if ("spider_man".equals(state.power)) {
+            updateTabName(player, state);
+            SpiderManAbilities.applyPassiveAbilities(player);
+        }
         if ("ant_man".equals(state.power)) {
             updateTabName(player, state);
             if (state.cooldown > 0) state.cooldown--;
