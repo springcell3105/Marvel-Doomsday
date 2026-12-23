@@ -52,10 +52,10 @@ sourceSets.main.resources {
 tasks.register('decodeSpiderManSkin') {
     inputs.file('src/main/resources/spiderman_skin.b64')
     outputs.dir(layout.buildDirectory.dir('generated/spidermanResources'))
+    def outputDir = layout.buildDirectory.dir('generated/spidermanResources/assets/avengers_doomsday/textures/entity/equipment').get().asFile
+    def itemDir = layout.buildDirectory.dir('generated/spidermanResources/assets/avengers_doomsday/textures/item').get().asFile
     doLast {
-        def outputDir = layout.buildDirectory.dir('generated/spidermanResources/assets/avengers_doomsday/textures/entity/equipment').get().asFile
         outputDir.mkdirs()
-        def itemDir = layout.buildDirectory.dir('generated/spidermanResources/assets/avengers_doomsday/textures/item').get().asFile
         itemDir.mkdirs()
         def encoded = file('src/main/resources/spiderman_skin.b64').text.trim()
         def skinBytes = java.util.Base64.decoder.decode(encoded)
