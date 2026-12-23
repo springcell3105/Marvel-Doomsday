@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "avengers_doomsday:spiderman"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "avengers_doomsday:spiderman"
+      }
+    ]
+  }
+}
